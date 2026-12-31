@@ -1,4 +1,4 @@
-const todoList = []
+let todoList = []
 
 const createTodo = (text)=>{
     const newTodo = {
@@ -16,7 +16,7 @@ const getAllTodo = ()=>{
 const deleteTodo = (id)=>{
     const deletedTodo = todoList.find((item)=>item.id === id)
     if(!deleteTodo) return null
-    todoList.filter((item)=> item.id !== id)
+    todoList = todoList.filter((item)=> item.id !== id)
     return deletedTodo
 }
 

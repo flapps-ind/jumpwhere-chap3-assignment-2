@@ -3,7 +3,7 @@ const todoModel = require('../models/todoModel')
 const createTodo = async (req, res, next)=>{
     try{
         const { text } = req.body
-        if(!text.trim()) return res.status(400).json({message: "text required"})
+        if(!text || !text.trim()) return res.status(400).json({message: "text required"})
         const newTodo = await todoModel.createTodo(text)
         if(!newTodo) return res.status(500).json({message: "server error"})
         res.status(201).json({newTodo})
@@ -15,8 +15,7 @@ const createTodo = async (req, res, next)=>{
 const getAllTodos = async (req, res, next)=>{
     try{
         const todoList = await todoModel.getAllTodo()
-        if(!todoList || todoList.length === 0) return res.status(400).json({message: "empty list"})
-        res.status(200).json({todoList})
+        res.status(200).json({ todos: todoList || [] })
     } catch(err){
         next(err)
     }

@@ -6,10 +6,11 @@ const errorHandler = require('./middleware/errorHandler')
 const app = express()
 const PORT = process.env.PORT || 3000
 
-app.use(express.json())
 app.use(cors())
+app.use(express.json())
 
-app.use('/api/todo', router)
+
+app.use('/api/todo/', router)
 
 app.use((req, res, next)=>{
     const err = new Error(`Can't find ${req.originalUrl} on the server!`)
